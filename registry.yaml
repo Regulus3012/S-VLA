@@ -1,0 +1,160 @@
+# Kho kỹ năng VLA. Thêm checkpoint mới = thêm một block dưới `skills:`.
+# - canonical_prompt: ĐÚNG chuỗi tiếng Anh mà checkpoint được train (gửi cho VLA).
+# - frame: khung ngữ nghĩa để so khớp theo slot (action / object / target).
+# - vi_examples: vài cách nói tiếng Việt, dùng cho embedding + few-shot.
+
+skills:
+  # ══════════════════════════════════════════════════════════════════════════
+  # TASK 1: Lấy hộp trên kệ → bàn → xếp cốc vào hộp → mang hộp về kệ
+  # ══════════════════════════════════════════════════════════════════════════
+  - id: box_cups_shelf_task
+    canonical_prompt: "Go to the shelf, pick up the box, and bring it to the table. Then pick up the cups and place them into the box. Finally, carry the box back to the shelf."
+    checkpoint: /path/to/checkpoints/box_cups_shelf
+    embodiment_tag: UNITREE_G1_SONIC
+    policy_port: 5550
+    frame:
+      action: "lấy hộp từ kệ, xếp cốc vào hộp, mang hộp về kệ"
+      object: "hộp và cốc"
+      target: "bàn rồi kệ"
+    vi_examples:
+      # ── mô tả đầy đủ nhiệm vụ ───────────────────────────────────────────
+      - "lấy cái hộp trên kệ mang ra bàn rồi bỏ mấy cái cốc vào hộp xong mang về kệ"
+      - "lấy hộp từ kệ đặt xuống bàn sau đó nhặt cốc bỏ vào hộp rồi mang hộp về kệ"
+      - "đi ra kệ lấy hộp về bàn, bỏ cốc vào hộp, rồi đưa hộp lên kệ lại"
+      - "lấy cái hộp ở kệ, đặt lên bàn, nhặt các cốc cho vào hộp, sau đó cất hộp lên kệ"
+      # ── câu ngắn gọn, khẩu ngữ ──────────────────────────────────────────
+      - "lấy hộp, xếp cốc vào, cất lên kệ"
+      - "nhặt hộp từ kệ bỏ cốc vào rồi để lên kệ"
+      - "hộp ở kệ kia, lấy xuống bỏ cốc vào rồi cất lại"
+      - "lấy hộp đó, cho cốc vào, mang về kệ đi"
+      - "lấy hộp trên kệ đặt bàn xếp cốc vào rồi mang về"
+      # ── chỉ nhắc hành động đầu và cuối ──────────────────────────────────
+      - "đi lấy hộp rồi cho cốc vào và cất đi"
+      - "lấy hộp xuống xếp cốc vào mang lên kệ"
+      - "mang hộp ra bàn rồi bỏ cốc vào rồi cất hộp lên kệ lại"
+      # ── có thêm "giúp tôi / hộ tôi / giùm" ─────────────────────────────
+      - "lấy hộp trên kệ giúp tôi, bỏ mấy cái cốc vào rồi mang về kệ nhé"
+      - "giúp tôi lấy cái hộp dưới kệ ra bỏ cốc vào rồi cất lại"
+      - "lấy hộp kia xuống đặt bàn cho cốc vào mang lên kệ hộ tôi"
+      # ── nhấn mạnh đối tượng: cốc / hộp ─────────────────────────────────
+      - "bỏ mấy cái cốc vào hộp và cất hộp lên kệ"
+      - "xếp cốc vào hộp rồi mang hộp lên kệ"
+      - "cho tất cả các cốc vào hộp rồi cất hộp"
+      - "nhặt cốc bỏ vào hộp rồi đưa hộp lên kệ"
+      # ── biến thể tên đồ vật ──────────────────────────────────────────────
+      - "lấy thùng trên kệ bỏ mấy cái ly vào rồi cất lại"
+      - "lấy cái thùng nhỏ kia cho ly cốc vào rồi để lên kệ"
+      - "nhặt hộp ở giá, xếp chén vào hộp, mang về giá"
+      - "lấy thùng từ giá sách bỏ cốc vào rồi cất lên giá"
+      # ── synonym cốc = ly ─────────────────────────────────────────────────
+      - "xếp mấy cái ly vào hộp rồi mang lên kệ"
+      - "bỏ các cái ly vào hộp rồi cất đi"
+      - "nhặt ly bỏ vào hộp rồi mang hộp lên kệ"
+
+  # ══════════════════════════════════════════════════════════════════════════
+  # TASK 2: Nhặt gấu bông trên bàn → mang lên kệ
+  # ══════════════════════════════════════════════════════════════════════════
+  - id: teddy_to_shelf
+    canonical_prompt: "Go to the table, pick up the teddy bear, then walk to the shelf and place it on the shelf."
+    checkpoint: /path/to/checkpoints/teddy_to_shelf
+    embodiment_tag: UNITREE_G1_SONIC
+    policy_port: 5551
+    frame:
+      action: "nhặt rồi đặt lên"
+      object: "gấu bông"
+      target: "kệ"
+    vi_examples:
+      # ── mô tả đầy đủ ────────────────────────────────────────────────────
+      - "đi ra bàn nhặt con gấu bông rồi đặt lên kệ"
+      - "lấy con gấu bông trên bàn đặt lên kệ giúp tôi"
+      - "nhặt con gấu nhồi bông trên bàn rồi đi đến kệ đặt lên"
+      - "ra bàn lấy con gấu bông đó rồi để lên kệ"
+      # ── câu ngắn ─────────────────────────────────────────────────────────
+      - "nhặt gấu bông lên kệ đi"
+      - "lấy con gấu bông để lên kệ"
+      - "bỏ con gấu lên kệ"
+      - "cầm con gấu bông đặt lên kệ"
+      - "để con gấu bông lên kệ"
+      # ── có thêm "giúp tôi" ───────────────────────────────────────────────
+      - "nhặt con gấu bông trên bàn đặt lên kệ giúp tôi"
+      - "lấy con gấu đó đặt lên kệ hộ tôi"
+      - "giúp tôi mang con gấu bông lên kệ"
+      # ── biến thể tên ─────────────────────────────────────────────────────
+      - "lấy con thú nhồi bông đặt lên kệ"
+      - "nhặt con búp bê gấu trên bàn rồi để lên giá"
+      - "con gấu bông trên bàn đặt lên kệ đi"
+      - "nhặt gấu bông này để lên giá"
+      - "đưa con gấu lên kệ"
+      - "mang con gấu bông cất lên kệ"
+      # ── khẩu ngữ tự nhiên ───────────────────────────────────────────────
+      - "cái con gấu kia bỏ lên kệ đi"
+      - "bê con gấu bông đó lên kệ giùm"
+      - "lấy con gấu bông dưới bàn để lên kệ"
+      - "mang con gấu bông ra kệ đặt lên"
+
+  # ══════════════════════════════════════════════════════════════════════════
+  # TASK 3: Nhặt chai nước trên bàn → bỏ vào thùng rác
+  # ══════════════════════════════════════════════════════════════════════════
+  - id: bottle_to_bin
+    canonical_prompt: "Pick up the water bottle on the table and place it into the trash bin."
+    checkpoint: /path/to/checkpoints/bottle_to_bin
+    embodiment_tag: UNITREE_G1_SONIC
+    policy_port: 5552
+    frame:
+      action: "nhặt rồi bỏ vào"
+      object: "chai nước"
+      target: "thùng rác"
+    vi_examples:
+      # ── mô tả đầy đủ ────────────────────────────────────────────────────
+      - "nhặt chai nước trên bàn bỏ vào thùng rác"
+      - "lấy cái chai nước trên bàn bỏ vào thùng rác giúp tôi"
+      - "cầm chai nước trên bàn đem bỏ vào thùng rác"
+      - "chai nước trên bàn mang bỏ vào thùng rác đi"
+      # ── câu ngắn ─────────────────────────────────────────────────────────
+      - "bỏ chai nước vào thùng rác"
+      - "vứt chai nước vào thùng"
+      - "nhặt chai nước bỏ vào thùng"
+      - "lấy chai nước bỏ thùng rác"
+      - "ném chai nước vào thùng"
+      # ── có thêm "giúp tôi" ───────────────────────────────────────────────
+      - "bỏ chai nước vào thùng rác giúp tôi"
+      - "lấy chai nước đó vứt vào thùng hộ tôi"
+      - "giúp tôi dọn chai nước vào thùng rác"
+      # ── biến thể tên ─────────────────────────────────────────────────────
+      - "vứt chai nước lọc vào thùng rác"
+      - "bỏ cái chai nhựa vào thùng rác"
+      - "lấy chai aqua trên bàn bỏ vào thùng"
+      - "nhặt chai lavie bỏ vào sọt rác"
+      - "vứt cái chai đó vào thùng"
+      - "dọn chai nước đi bỏ thùng rác"
+      - "mang chai nước bỏ vào sọt"
+      # ── khẩu ngữ tự nhiên ───────────────────────────────────────────────
+      - "cái chai nước kia bỏ thùng đi"
+      - "lấy chai nước bỏ đi"
+      - "dọn cái chai đó vào thùng rác"
+      - "chai nước kia vứt đi giùm"
+      - "cầm chai nước đó bỏ vào thùng rác hộ tôi"
+      # ── synonym chai nhựa / vật liệu ────────────────────────────────────
+      - "đem cái chai nhựa kia bỏ thùng rác"
+      - "lấy cái chai nhựa đó vứt vào thùng"
+      - "bỏ chai nhựa vào sọt rác"
+      - "mang cái chai nhựa đó đi vứt"
+      # ── lon nước / lon đồ uống (người VN dùng "lon" = bất kỳ vật đựng tròn) ──
+      - "đưa cái lon nước vào thùng rác"
+      - "bỏ lon nước vào thùng rác"
+      - "vứt cái lon vào thùng rác"
+      - "lấy cái lon nước bỏ vào thùng"
+      - "nhặt lon nước bỏ vào thùng"
+      - "mang cái lon kia bỏ vào thùng rác"
+      - "dọn cái lon vào thùng đi"
+      - "cho cái lon vào thùng rác giúp tôi"
+      - "vứt lon coca vào thùng rác"
+      - "bỏ lon bia vào sọt rác"
+      - "đưa lon pepsi vào thùng"
+      - "lấy cái lon đó vứt vào thùng hộ tôi"
+      - "cái lon kia bỏ thùng đi"
+      - "nhặt cái lon bỏ vào sọt"
+      # ── hũ / bình / lọ (đồ đựng nước dạng khác) ─────────────────────────
+      - "bỏ cái hũ nước vào thùng rác"
+      - "vứt cái bình nước vào thùng"
+      - "mang cái lọ kia bỏ thùng rác"
